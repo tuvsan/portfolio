@@ -68,3 +68,39 @@ if (video && toggle && phoneFrame) {
     videoObserver.observe(video);
   }
 }
+
+
+// Liten textmeny dyker upp när man scrollat förbi toppen
+(function () {
+  const lateNav = document.querySelector('.top-nav--late');
+  if (!lateNav) return;
+  function onScroll() {
+    lateNav.classList.toggle('is-shown', window.scrollY > window.innerHeight * 0.7);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
+})();
+
+// Skrivmaskinseffekt för "Portfolio" under namnet
+(function () {
+  const el = document.querySelector('.tw-text');
+  const caret = document.querySelector('.tw-caret');
+  if (!el) return;
+  const text = el.dataset.text || '';
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    el.textContent = text;
+    if (caret) caret.classList.add('is-done');
+    return;
+  }
+  let i = 0;
+  function type() {
+    el.textContent = text.slice(0, ++i);
+    if (i < text.length) {
+      setTimeout(type, 110 + Math.random() * 70);
+    } else if (caret) {
+      setTimeout(() => caret.classList.add('is-done'), 2200);
+    }
+  }
+  setTimeout(type, 700);
+})();

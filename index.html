@@ -13,14 +13,26 @@
 <link rel="icon" href="icon-512.png" type="image/png" sizes="512x512">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&family=EB+Garamond:ital@0;1&family=Inter:ital,wght@0,400;0,700;0,800;1,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&family=EB+Garamond:ital@0;1&family=Inter:ital,wght@0,300;0,400;0,700;0,800;1,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
+<nav class="top-nav top-nav--late" aria-label="Snabbnavigering">
+  <a class="is-active" href="index.html" aria-current="page">Blandade projekt</a>
+  <a href="sociala-medier.html">Sociala medier</a>
+  <a href="https://studenttidning.se/av/tuva-sandberg" target="_blank" rel="noopener">Artiklar</a>
+</nav>
+
 <header class="stage hero-stage reveal is-visible" id="hero">
-  <div class="hero-circle" aria-hidden="true"></div>
+  <div class="hero-bg" aria-hidden="true"></div>
   <h1 class="hero-name">Tuva Mirtha Sandberg</h1>
+  <p class="hero-tagline" aria-label="Portfolio"><span class="tw-text" data-text="Portfolio" aria-hidden="true"></span><span class="tw-caret" aria-hidden="true"></span></p>
+  <nav class="hero-nav" aria-label="Huvudmeny">
+    <a class="is-active" href="index.html" aria-current="page">Blandade projekt</a>
+    <a href="sociala-medier.html">Sociala medier</a>
+    <a href="https://studenttidning.se/av/tuva-sandberg" target="_blank" rel="noopener">Artiklar</a>
+  </nav>
   <a class="linkedin-badge" href="https://www.linkedin.com/in/tuva-sandberg-942648289/" target="_blank" rel="noopener" aria-label="Besök Tuvas LinkedIn-profil">
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.03-1.85-3.03-1.85 0-2.14 1.45-2.14 2.94v5.66H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
   </a>
@@ -28,30 +40,37 @@
 
 <main>
 
-<section class="stage profil-stage reveal" id="profil">
-  <div class="profil-text">
-    <h2>Profil</h2>
-    <p>Hej,</p>
-    <p>Mitt namn är Tuva, 23 år, och jag läser mitt sista år på Kommunikation och PR-programmet vid Karlstads universitet.</p>
-    <p class="profil-lead">Som student har jag praktisk och teoretisk kunskap inom mediaproduktion, copywriting och strategisk kommunikation. Jag har även en bakgrund inom journalistiskt skrivande, som delvis hänvisas till den breda utbildningen jag läser, samt erfarenhet som skribent. Men är framförallt intresserad av en praktikplats med medie- och kommunikation som huvudområde.</p>
-    <p>Följande kurser har jag läst under min pågående utbildning:</p>
-    <ul>
-      <li>Kriskommunikation</li>
-      <li>Internkommunikation</li>
-      <li>Strategisk kommunikation</li>
-      <li>Marknadsföring och varumärke</li>
-      <li>Opinionsbildning</li>
-      <li>Medierätt</li>
-      <li>Projektledning och produktion</li>
-      <li>Tillämpat skrivande</li>
-    </ul>
-    <p class="programs">Program:<br>
-    Adobe: Illustrator, Photoshop och InDesign.<br>
-    Framer, Wordpress och CapCut.</p>
-  </div>
-  <div class="profil-photo">
-    <div class="profil-glow" aria-hidden="true"></div>
-    <img class="profil-portrait-img" src="assets/images/web/profil-portrait.png" alt="Tuva Mirtha Sandberg" loading="eager">
+<section class="profil reveal" id="profil">
+  <div class="profil-inner">
+    <p class="profil-eyebrow"><span class="profil-dot" aria-hidden="true"></span>Profil</p>
+    <div class="profil-grid">
+      <div class="profil-intro">
+        <p class="profil-hello">Hej,</p>
+        <p class="profil-statement">Mitt namn är Tuva, 23 år, och jag läser mitt sista år på Kommunikation och PR-programmet vid Karlstads universitet.</p>
+        <p class="profil-body">Som student har jag praktisk och teoretisk kunskap inom <span class="profil-key">mediaproduktion</span>, <span class="profil-key">copywriting</span> och <span class="profil-key">strategisk kommunikation</span>. Jag har även en bakgrund inom journalistiskt skrivande, som delvis hänvisas till den breda utbildningen jag läser, samt erfarenhet som skribent. Men är framförallt intresserad av en praktikplats med medie- och kommunikation som huvudområde.</p>
+        <img class="profil-polaroid" src="assets/images/web/polaroid.jpg" alt="Ett skrivbord vid ett fönster med en dator och glasögon" loading="lazy">
+      </div>
+      <div class="profil-facts">
+        <div class="profil-block">
+          <h3>Kurser</h3>
+          <p class="profil-note">Följande kurser har jag läst under min pågående utbildning:</p>
+          <ul class="profil-courses">
+            <li>Kriskommunikation</li>
+            <li>Internkommunikation</li>
+            <li>Strategisk kommunikation</li>
+            <li>Marknadsföring och varumärke</li>
+            <li>Opinionsbildning</li>
+            <li>Medierätt</li>
+            <li>Projektledning och produktion</li>
+            <li>Tillämpat skrivande</li>
+          </ul>
+        </div>
+        <div class="profil-block">
+          <h3>Program</h3>
+          <p class="profil-programs"><span>Adobe:</span> Illustrator, Photoshop och InDesign<br>Framer, Wordpress, CapCut och Canva</p>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
