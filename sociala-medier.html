@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sociala medier — Tuva Mirtha Sandberg</title>
+<meta name="description" content="Tuva Sandbergs utvalda arbeten för rörligt innehåll till sociala medier.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Mrs+Saint+Delafield&family=EB+Garamond:ital@0;1&family=Inter:ital,wght@0,400;0,700;0,800;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/sociala-medier.css">
+</head>
+<body class="sm-page">
+
+<div class="sm-wrap">
+  <a class="sm-back" href="index.html#sociala-medier">&larr; Tillbaka till portfolion</a>
+
+  <section class="sm-intro">
+    <div>
+      <h1 class="sm-display">HEJ</h1>
+      <p>Detta är Tuva Sandbergs utvalda arbeten för rörligt innehåll till sociala medier. Nedan redogör jag kort för tre tidigare projekt. Alla i TikTok-format, publicerade på informella och yrkesverksamma konton.</p>
+    </div>
+    <img class="sm-intro-img" src="assets/images/web/social-media.png" alt="Bokstavsbrickor som stavar SOCIAL MEDIA bredvid en mobil">
+  </section>
+
+  <!-- Videofilerna läggs i mappen assets/videos/ med exakt dessa namn:
+       studenttidningen.mp4, drm-lnd.mp4, vlogg.mp4 -->
+
+  <section class="sm-project" id="studenttidningen">
+    <div class="sm-phone">
+      <div class="notch" aria-hidden="true"></div>
+      <video src="assets/videos/studenttidningen.mp4" loop playsinline preload="metadata" muted></video>
+      <button class="toggle" type="button" aria-label="Spela/pausa video">▶</button>
+    </div>
+    <div class="sm-copy">
+      <h2 class="sm-display">STUDENTTIDNINGEN</h2>
+      <div class="sm-boxwrap">
+      <span class="sm-dot" style="width:90px;height:90px;background:var(--sm-pink);right:-34px;top:-40px"></span>
+      <span class="sm-dot" style="width:100px;height:100px;background:#c9d3e0;left:-50px;bottom:-60px"></span>
+      <span class="sm-dot" style="width:46px;height:46px;background:var(--sm-pink);left:-12px;bottom:-72px"></span>
+      <div class="sm-box blue">
+        <p>Som del av studenttidningen planerade och producerade jag innehåll för sociala medier bland flertalet andra uppgifter som ansvarig för tidningens drift. Inför lärosätets kårval projektledde jag Karlstads studenttidnings valbevakning. Kårvalet äger rum en gång per år och utförs genom listval för att påverka studentlivet via organisationen Karlstad Studentkår. Som chefredaktör planerade jag innehållen tillsammans med redaktionen och var med och filmade samt producerade texter till nättidningen. Detta var en TikTok/Reel som var del av bevakningen, där jag filmade, redigerade och publicerade klippet i tidningens kanaler.</p>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sm-project tilt" id="drm-lnd">
+    <div class="sm-phone">
+      <div class="notch" aria-hidden="true"></div>
+      <video src="assets/videos/drm-lnd.mp4" loop playsinline preload="metadata" muted></video>
+      <button class="toggle" type="button" aria-label="Spela/pausa video">▶</button>
+    </div>
+    <div class="sm-copy">
+      <h2 class="sm-display">DRM-LND</h2>
+      <div class="sm-boxwrap">
+      <span class="sm-sq" style="width:110px;height:110px;right:-60px;top:-50px"></span>
+      <span class="sm-sq" style="width:110px;height:100px;left:-60px;bottom:-60px"></span>
+      <div class="sm-box pink">
+        <p>Som TikTokare med en mindre plattform samarbetade jag med ett företag som säljer mobiltillbehör och designprodukter. Mitt uppdrag var att filma en video i en av butikerna som erhöll deras produkter, och indirekt sköttes samarbetet med Telia Sverige.</p>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sm-project" id="vlogg">
+    <div class="sm-phone">
+      <div class="notch" aria-hidden="true"></div>
+      <video src="assets/videos/vlogg.mp4" loop playsinline preload="metadata" muted></video>
+      <button class="toggle" type="button" aria-label="Spela/pausa video">▶</button>
+    </div>
+    <div class="sm-copy">
+      <div class="sm-boxwrap">
+      <span class="sm-sq" style="width:78%;height:60px;background:var(--sm-teal);left:-24px;bottom:-34px"></span>
+      <div class="sm-box yellow">
+        <p>En kortare vlogg där jag bara pratar, inget speciellt. Mitt tidigare innehåll på TikTok har främst bestått av rått innehåll, med låg redigering för att behålla autenticiteten. Men vid icke personlig publicering av innehåll är jag van att redigera och klippa innehåll. Vanligtvis brukar mitt innehåll på sociala medier bestå av pratande direkt till kameran eller kortare videor i vloggformat. Jag har därifrån vana att stå framför och bakom kameran.</p>
+      </div>
+      </div>
+      <h2 class="sm-display" style="margin-top:24px">VLOGG</h2>
+    </div>
+  </section>
+</div>
+
+<div class="sm-end">
+  <a class="sm-display" href="index.html">Gå till startsidan &rarr;</a>
+</div>
+
+<script>
+document.querySelectorAll('.sm-phone').forEach(function (phone) {
+  var video = phone.querySelector('video');
+  var btn = phone.querySelector('.toggle');
+  function sync() {
+    var paused = video.paused;
+    btn.textContent = paused ? '▶' : '❚❚';
+    phone.classList.toggle('is-paused', paused);
+  }
+  function toggle() {
+    if (video.paused) {
+      // Pausa övriga videor så bara en spelas åt gången
+      document.querySelectorAll('.sm-phone video').forEach(function (v) { if (v !== video) v.pause(); });
+      video.muted = false; // ok här: sker vid ett riktigt klick
+      video.play().catch(function () {});
+    } else {
+      video.pause();
+    }
+  }
+  btn.addEventListener('click', function (e) { e.stopPropagation(); toggle(); });
+  phone.addEventListener('click', toggle);
+  video.addEventListener('play', sync);
+  video.addEventListener('pause', sync);
+  sync();
+});
+</script>
+</body>
+</html>
