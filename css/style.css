@@ -440,7 +440,7 @@ main { display: block; }
 }
 
 /* ---------- 5. Karlstads studenttidning ---------- */
-.studenttidning-stage { overflow: visible; }
+.studenttidning-stage { overflow: visible; aspect-ratio: 1440 / 830; }
 
 .studenttidning-text {
   position: absolute;
@@ -465,13 +465,13 @@ main { display: block; }
   line-height: 1.35;
   text-align: left;
   margin: 0 auto min(0.8vw, 11px);
-  width: min(17.5vw, 252px);
+  width: min(24vw, 346px);
 }
 
 .studenttidning-cover {
   position: absolute;
   left: min(39.86vw, 574px);
-  top: min(24.03vw, 346px);
+  top: min(27.4vw, 395px);
   width: min(20.28vw, 292px);
   height: min(28.33vw, 408px);
   object-fit: contain;
@@ -480,7 +480,7 @@ main { display: block; }
 .studenttidning-link {
   position: absolute;
   left: 50%;
-  top: min(53.26vw, 767px);
+  top: min(56.6vw, 815px);
   transform: translateX(-50%);
   white-space: nowrap;
   font-family: var(--font-serif);
@@ -667,7 +667,11 @@ main { display: block; }
 }
 
 .collab-text-col .stat {
-  font-weight: 700;
+  font-weight: 400;
+  font-size: 1.22em;
+  line-height: 1;
+  hyphens: none;
+  -webkit-hyphens: none;
 }
 
 .mobilskal-img {
@@ -985,14 +989,19 @@ main { display: block; }
   .carousel-caption { position: static; font-size: 14px; margin-top: 12px; }
 
   .nwt-arrow { width: 40px; height: 34px; }
-  .nwt-poster { position: static; width: 48%; height: auto; aspect-ratio: 278/393; display: inline-block; margin: 0 1% 12px; border-radius: 10px; }
-  .nwt-poster-mid { width: 96%; aspect-ratio: 303/428; }
+  .nwt-poster { position: static; display: block; width: min(78%, 320px); height: auto; aspect-ratio: 278/393; margin: 0 auto 20px; border-radius: 10px; }
+  .nwt-poster-mid { aspect-ratio: 303/428; }
 
   .drmlnd-logo { width: 140px; }
   .phone-notch { top: 6px; height: 5px; }
   .phone-play-toggle { width: 44px; height: 44px; font-size: 16px; }
-  .mobilskal-img, .butiksbild-img { display: inline-block; width: 47%; margin: 0 1.5% 12px; height: auto; aspect-ratio: 197/385; }
-  .sellpy-logo, .arkenzoo-logo { display: inline-block; width: auto; height: 32px; margin: 0 12px 12px 0; }
+  .collab-heading { justify-content: center; text-align: center; flex-wrap: wrap; gap: 10px; }
+  .collab-text-col { max-width: 520px; margin-left: auto; margin-right: auto; }
+  .mobilskal-img, .butiksbild-img { display: block; width: min(60%, 220px); margin: 0 auto 20px; height: auto; aspect-ratio: 197/385; }
+  .butiksbild-img { object-fit: cover; }
+  .mobilskal-img { aspect-ratio: auto; width: min(64%, 250px); margin: -28px auto -10px; }
+  .sellpy-logo, .arkenzoo-logo { display: block; width: auto; height: 34px; margin: 8px auto 16px; }
+  .collab-credit { max-width: 520px; margin-left: auto; margin-right: auto; }
 
   .outro-portrait { position: static; max-width: 220px; width: 100%; margin: 0 auto 20px; }
 
@@ -1030,3 +1039,25 @@ main { display: block; }
 
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+
+/* DRM-LND: etikett med rosa prick och tunn linje, som i Profil */
+.collab-stage::before {
+  content: "UGC · TikTok";
+  position: absolute;
+  left: min(10.9vw, 157px);
+  top: min(3vw, 44px);
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: 11px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: #000;
+  padding-left: 16px;
+  background: radial-gradient(circle at 4px 50%, #ff8fbf 0 3.5px, transparent 4px) no-repeat;
+}
+.collab-heading { font-weight: 800; letter-spacing: -0.01em; }
+.collab-heading .drmlnd-logo { margin-left: 2px; }
+@media (max-width: 760px) {
+  .collab-stage::before { position: static; display: block; margin: 0 0 14px; text-align: center; padding-left: 0; background: none; }
+}
