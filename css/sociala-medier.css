@@ -1,6 +1,6 @@
 /* Sidan "Sociala medier" – rörligt innehåll */
 :root {
-  --sm-bg: #fbe9d3;
+  --sm-bg: #ffffff;
   --sm-red: #e4502a;
   --sm-blue: #b3d4f5;
   --sm-pink: #f5c0e6;
@@ -10,7 +10,18 @@
 
 body.sm-page { background: var(--sm-bg); }
 
-.sm-wrap { max-width: 1100px; margin: 0 auto; padding: 24px 24px 0; overflow: hidden; }
+.sm-wrap {
+  max-width: 1212px;
+  margin: 0 auto;
+  padding: clamp(24px, 4vw, 56px) clamp(24px, 7.9vw, 114px) 0;
+  overflow: hidden;
+}
+/* Samma lugna etikett och tunna linje som i profilen */
+.sm-wrap > .profil-eyebrow {
+  border-top: 1px solid rgba(0, 0, 0, 0.18);
+  padding-top: clamp(20px, 2.4vw, 34px);
+  margin-bottom: clamp(20px, 3vw, 44px);
+}
 
 .sm-back {
   display: inline-block;
@@ -23,10 +34,10 @@ body.sm-page { background: var(--sm-bg); }
 .sm-back:hover { text-decoration: underline; }
 
 .sm-display {
-  font-family: 'Abril Fatface', var(--font-serif);
-  font-weight: 400;
-  color: var(--sm-red);
-  line-height: 1;
+  font-family: var(--font-sans);
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.1;
   margin: 0;
 }
 
@@ -36,16 +47,34 @@ body.sm-page { background: var(--sm-bg); }
   grid-template-columns: 1fr 1.3fr;
   gap: 24px;
   align-items: start;
-  padding: 32px 0 24px;
+  padding: 0 0 24px;
 }
-.sm-intro h1 { font-size: clamp(64px, 12vw, 130px); color: var(--sm-teal); margin-bottom: 40px; }
-.sm-intro p { font-family: var(--font-sans); font-size: 19px; line-height: 1.5; margin: 0; max-width: 420px; }
+.sm-lead { font-family: var(--font-serif); font-size: clamp(19px, 1.65vw, 24px); line-height: 1.5; margin: 0; max-width: 440px; text-align: justify; hyphens: none; }
+/* Foto + pil ligger ihop som i originalbilden (795 x 607), men pilen är en egen bild som kan röra sig */
+.sm-intro-art { position: relative; width: 100%; aspect-ratio: 795 / 607; }
 .sm-intro-img {
-  width: 100%;
+  position: absolute;
+  right: 0; top: 0;
+  width: 84.15%;
   height: auto;
   display: block;
-  mix-blend-mode: multiply; /* gör bildens vita bakgrund genomskinlig mot sidans färg */
 }
+.sm-arrow {
+  position: absolute;
+  left: 0;
+  top: 65%;
+  width: 28.9%;
+  height: auto;
+  transform-origin: 8% 8%;
+  animation: sm-arrow-wiggle 2.8s ease-in-out infinite;
+}
+@keyframes sm-arrow-wiggle {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  20%      { transform: translate(4px, 7px) rotate(2.5deg); }
+  45%      { transform: translate(0, 12px) rotate(0deg); }
+  70%      { transform: translate(-4px, 5px) rotate(-2.5deg); }
+}
+@media (prefers-reduced-motion: reduce) { .sm-arrow { animation: none; } }
 
 /* Projekt */
 .sm-project {
@@ -90,13 +119,13 @@ body.sm-page { background: var(--sm-bg); }
 .sm-phone:hover .toggle, .sm-phone:focus-within .toggle, .sm-phone.is-paused .toggle { opacity: 1; }
 
 .sm-copy { position: relative; }
-.sm-copy h2 { font-size: clamp(40px, 6vw, 68px); margin-bottom: 24px; }
+.sm-copy h2 { font-size: clamp(28px, 3.05vw, 44px); margin-bottom: 20px; }
 .sm-boxwrap { position: relative; max-width: 480px; }
 .sm-box {
   position: relative; z-index: 1;
-  font-family: var(--font-sans);
-  font-size: 15px;
-  line-height: 1.55;
+  font-family: var(--font-serif);
+  font-size: 17px;
+  line-height: 1.5;
   text-align: justify;
   padding: 28px 30px;
   max-width: 480px;
@@ -104,24 +133,27 @@ body.sm-page { background: var(--sm-bg); }
 .sm-box p { margin: 0; }
 .sm-box.blue { background: var(--sm-blue); }
 .sm-box.pink { background: var(--sm-pink); }
-.sm-box.yellow { background: var(--sm-yellow); font-size: 14px; }
+.sm-box.yellow { background: var(--sm-yellow); font-size: 16px; }
 .sm-dot { position: absolute; border-radius: 50%; z-index: 0; }
 .sm-sq { position: absolute; z-index: 0; background: var(--sm-yellow); }
 
 /* Avslutning */
 .sm-end { text-align: center; padding: 70px 24px 90px; }
 .sm-end a {
-  font-size: clamp(36px, 7vw, 72px);
+  font-family: var(--font-sans);
+  font-weight: 300;
+  color: #000;
+  font-size: clamp(18px, 1.8vw, 26px);
   text-decoration: none;
   display: inline-block;
 }
-.sm-end a:hover { text-decoration: underline; }
+.sm-end a:hover { text-decoration: underline; text-underline-offset: 6px; }
 
 @media (max-width: 760px) {
   .sm-intro, .sm-project, .sm-project.flip { grid-template-columns: 1fr; }
   .sm-boxwrap { margin: 0 12px; }
   .sm-project.flip .sm-phone { order: 0; }
-  .sm-intro p { max-width: none; }
+  .sm-lead { max-width: none; }
   .sm-box { max-width: none; padding: 22px; }
-  .sm-box.yellow { font-size: 14px; }
+  .sm-box.yellow { font-size: 16px; }
 }

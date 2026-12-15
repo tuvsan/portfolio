@@ -38,7 +38,7 @@ main { display: block; }
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 8px 32px;
+  gap: 8px clamp(20px, 3vw, 44px);
   padding: 14px 16px;
   background: rgba(255, 255, 255, 0.85);
   -webkit-backdrop-filter: blur(8px);
@@ -46,15 +46,14 @@ main { display: block; }
 }
 .top-nav a {
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: clamp(14px, 1.3vw, 19px);
   font-weight: 300;
   color: #000;
   text-decoration: none;
   padding: 2px 0;
 }
-.top-nav a:hover, .top-nav a:focus-visible { text-decoration: underline; text-underline-offset: 5px; }
-.top-nav a.is-active { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
-body.sm-page .top-nav { background: rgba(251, 233, 211, 0.85); }
+.top-nav a:hover, .top-nav a:focus-visible { text-decoration: underline; text-underline-offset: 6px; }
+.top-nav a.is-active { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
 
 /* ---------- 1. Hero ---------- */
 .hero-stage {
@@ -160,11 +159,14 @@ body.sm-page .top-nav { background: rgba(251, 233, 211, 0.85); }
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #0a66c2;
-  color: #fff;
+  background: transparent;
+  border: 1px solid #000;
+  color: #000;
   text-decoration: none;
-  border-radius: 6px;
+  border-radius: 0;
+  transition: background .15s ease, color .15s ease;
 }
+.linkedin-badge:hover, .linkedin-badge:focus-visible { background: #000; color: #fff; }
 
 .linkedin-badge svg {
   width: 70%;
@@ -268,6 +270,27 @@ body.sm-page .top-nav { background: rgba(251, 233, 211, 0.85); }
   font-size: 16px;
   line-height: 1.4;
   color: #555;
+}
+
+.profil-programme {
+  margin: 0 0 14px;
+  padding-left: 14px;
+  border-left: 2px solid #ffa9cb;
+}
+.profil-programme-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(18px, 1.5vw, 22px);
+  line-height: 1.25;
+}
+.profil-programme-meta {
+  margin: 5px 0 0;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #666;
 }
 
 .profil-courses {
@@ -731,42 +754,64 @@ body.sm-page .top-nav { background: rgba(251, 233, 211, 0.85); }
 .sm-link:hover, .sm-link:focus-visible { color: #3a3ad6; text-decoration: none; }
 
 /* ---------- 9. Avslutning ---------- */
-.outro-stage { overflow: visible; }
+/* Fyller hela skärmen så att inget annat syns när man hoppar hit via "Kontakt" */
+.outro-stage {
+  overflow: hidden;
+  aspect-ratio: auto;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 24px 0 clamp(0px, 20vw, 290px);
+  box-sizing: border-box;
+}
 
 .outro-portrait {
   position: absolute;
-  left: min(10.4vw, 150px);
+  left: clamp(0px, 6vw, 90px);
   bottom: 0;
   width: min(24.3vw, 350px);
   height: auto;
 }
 
 .outro-heading {
-  position: absolute;
-  left: min(33.19vw, 478px);
-  top: min(17.5vw, 252px);
-  width: min(46.04vw, 663px);
-  margin: 0;
+  margin: 0 0 clamp(24px, 4vw, 56px);
   font-family: var(--font-sans);
   font-weight: 800;
-  font-size: min(4.98vw, 71.75px);
-  line-height: 1.15;
+  font-size: clamp(40px, 6vw, 88px);
+  line-height: 1.12;
   text-align: center;
   color: var(--ink);
 }
 
+.outro-contact {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px clamp(20px, 3vw, 48px);
+}
+
 .outro-phone, .outro-email {
-  position: absolute;
-  top: min(48.4vw, 697px);
   font-family: var(--font-serif);
-  font-size: min(3vw, 43px);
+  font-size: clamp(20px, 2.6vw, 38px);
   color: var(--text);
   text-decoration: none;
   white-space: nowrap;
 }
+.outro-phone:hover, .outro-email:hover { text-decoration: underline; text-underline-offset: 6px; }
 
-.outro-phone { left: min(35.35vw, 509px); }
-.outro-email { left: min(53.33vw, 768px); }
+.outro-copy {
+  position: absolute;
+  left: 0; right: 0;
+  bottom: 20px;
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  opacity: 0.6;
+}
 
 /* ---------- Footer ---------- */
 .site-footer {
@@ -828,8 +873,9 @@ body.sm-page .top-nav { background: rgba(251, 233, 211, 0.85); }
 
   .hero-stage { padding: 5vh 16px 24px; }
   .hero-name { font-size: 11vw; white-space: normal; padding: 0 8px; }
-  .hero-nav { gap: 6px 22px; }
-  .hero-nav a { font-size: 15px; }
+  .hero-nav { gap: 6px 14px; }
+  .top-nav { gap: 6px 14px; padding: 12px 8px; }
+  .hero-nav a, .top-nav a { font-size: 14px; }
   .linkedin-badge {
     left: auto; right: 24px; top: auto; bottom: 24px;
     width: 34px; height: 34px;
@@ -849,7 +895,7 @@ body.sm-page .top-nav { background: rgba(251, 233, 211, 0.85); }
   .nwt-heading, .nwt-body, .nwt-poster,
   .collab-heading, .collab-text-col,
   .mobilskal-img, .butiksbild-img, .sellpy-logo, .arkenzoo-logo, .collab-credit,
-  .outro-portrait, .outro-heading, .outro-phone, .outro-email {
+  .outro-portrait, .outro-heading {
     position: static;
     inset: auto;
     transform: none;
@@ -885,8 +931,10 @@ body.sm-page .top-nav { background: rgba(251, 233, 211, 0.85); }
   .studenttidning-text h2 { font-size: 26px; }
   .magasin-left-heading h3 { font-size: 28px; }
   .nwt-heading, .collab-heading { font-size: 24px; white-space: normal; }
-  .outro-heading { font-size: 34px; }
-  .outro-phone, .outro-email { font-size: 20px; display: block; }
+  .outro-heading { font-size: 34px; margin-bottom: 20px; }
+  .outro-contact { flex-direction: column; align-items: center; gap: 6px; }
+  .outro-phone, .outro-email { font-size: 20px; white-space: normal; text-align: center; }
+  .outro-stage { align-items: center; text-align: center; padding: 48px 24px 64px; }
   .photo-credit { font-size: 13px; }
   .carousel-caption { font-size: 14px; }
   .site-footer { font-size: 13px; }
@@ -946,7 +994,7 @@ body.sm-page .top-nav { background: rgba(251, 233, 211, 0.85); }
   .mobilskal-img, .butiksbild-img { display: inline-block; width: 47%; margin: 0 1.5% 12px; height: auto; aspect-ratio: 197/385; }
   .sellpy-logo, .arkenzoo-logo { display: inline-block; width: auto; height: 32px; margin: 0 12px 12px 0; }
 
-  .outro-portrait { max-width: 220px; margin: 0 auto 20px; }
+  .outro-portrait { position: static; max-width: 220px; width: 100%; margin: 0 auto 20px; }
 
   .sm-stage { min-height: 280px; }
   .sm-heading { font-size: 16vw; white-space: normal; }
@@ -979,3 +1027,6 @@ body.sm-page .top-nav { background: rgba(251, 233, 211, 0.85); }
 }
 .profil-statement { hyphens: none; -webkit-hyphens: none; }
 .profil-key { hyphens: none; -webkit-hyphens: none; }
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
