@@ -1023,7 +1023,7 @@ html { scroll-behavior: smooth; }
 
 /* DRM-LND: etikett med rosa prick och tunn linje, som i Profil */
 .collab-stage::before {
-  content: "UGC · TikTok";
+  content: "Content creator · TikTok";
   position: absolute;
   left: min(10.9vw, 157px);
   top: min(3vw, 44px);
