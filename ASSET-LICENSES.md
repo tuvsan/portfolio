@@ -20,6 +20,10 @@ Den här filen dokumenterar var varje mediefil i `assets/images/web/` kommer ifr
 | `sellpy-logo.png` | Sellpys logotyp | Tredje parts varumärke | Nämns som samarbetspartner i texten |
 | `arkenzoo-logo.svg` | Arken Zoos officiella logotyp, hämtad direkt från arkenzoo.se (ersatte en tidigare skärmdump som råkat få med en webbläsartooltip/länktext) | Tredje parts varumärke | Nämns som samarbetspartner i texten |
 | `tiktok-video.mp4` | Videoklipp från Tuvas TikTok-konto | Eget innehåll (troligt) | Eventuell bakgrundsmusik/ljud kan ha egen upphovsrätt oberoende av videon |
+| `artikel-kronika-kvinnodagen.jpg` / `artikel-kronika-visitationszoner.jpg` | Toppbilder beskurna ur Tuvas publicerade krönikor i Karlstads studenttidning | Bildmontage med foto av Tuva; bakgrundsfotot kan komma från bildbank/tredje part | Bekräfta med tidningen att bakgrundsfotot får återpubliceras |
+| `artikel-nyhet-gaza.jpg` / `artikel-nyhet-smask.jpg` | Foton beskurna ur Tuvas nyhetsartiklar (byline "Foto: Tuva Sandberg") | Eget foto; SMASK-bilden visar identifierbara personer | Ev. stäm av med de avbildade/tidningen |
+| `assets/artiklar/*.pdf` (4 st) | PDF-utskrifter av Tuvas artiklar på studenttidning.se, laddade upp av henne; webbsidans toppfält med logotypen borttaget | Tuvas egna texter, i tidningens layout | Bekräfta med tidningen att hela artiklarna får publiceras här |
+| `artiklar-omslag.jpg` | `studenttidning-cover.jpg` beskuren så att tidningens namn inte syns | Se raden för `studenttidning-cover.jpg` | Se ovan |
 
 ## Borttaget i denna rättighetsöversyn
 

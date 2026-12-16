@@ -1,0 +1,113 @@
+/* Sidan "Artiklar" – bygger på samma grund som sociala-medier.css */
+
+/* Rubrik som bara läses upp av skärmläsare */
+.art-sr {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.art-page .sm-intro { gap: clamp(24px, 6vw, 80px); }
+.art-page .sm-lead { text-align: justify; text-align-last: left; hyphens: auto; -webkit-hyphens: auto; }
+/* Tidningsomslaget med samma vickande pil som på Sociala medier */
+.art-intro-art { position: relative; padding: 8px 0 24px 30%; }
+.art-cover {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  margin: 0 auto;
+  transform: rotate(3deg);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .14);
+}
+.art-arrow {
+  position: absolute;
+  left: 2%;
+  top: 14%;
+  width: 24%;
+  height: auto;
+  transform-origin: 8% 8%;
+  animation: sm-arrow-wiggle 2.8s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) { .art-arrow { animation: none; } }
+
+.art-page .art-before { max-width: none; margin-top: 24px; }
+
+/* Kategorival */
+.art-categories {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(14px, 3vw, 40px);
+  padding: 18px 0 8px;
+  scroll-margin-top: 110px; /* så att raden ovanför syns när man hoppar hit */
+}
+.art-cat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 150px;
+  padding: 24px 16px;
+  color: var(--ink);
+  text-align: center;
+  text-decoration: none;
+  transition: transform .2s ease, opacity .2s ease;
+}
+.art-cat-pink { background: var(--sm-pink); }
+.art-cat-blue { background: var(--sm-blue); }
+.art-cat:hover, .art-cat:focus-visible { transform: translateY(-4px); }
+.art-cat-name { font-family: var(--font-sans); font-weight: 800; font-size: clamp(26px, 3.05vw, 44px); }
+.art-cat-meta { font-family: var(--font-sans); font-weight: 300; font-size: clamp(14px, 1.3vw, 19px); }
+.art-categories.has-choice .art-cat:not(.is-active) { opacity: .45; }
+.art-categories.has-choice .art-cat:not(.is-active):hover { opacity: 1; }
+.art-cat.is-active .art-cat-name { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; }
+
+/* Artikellistor */
+.art-list { padding: 40px 0 0; }
+.art-list[hidden] { display: none; }
+.art-list h2 { font-size: clamp(28px, 3.05vw, 44px); margin-bottom: 24px; }
+.art-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(28px, 4vw, 56px);
+}
+.art-card { display: flex; flex-direction: column; align-items: flex-start; }
+.art-card img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.art-date {
+  margin: 16px 0 6px;
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: 13px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.art-card h3 {
+  margin: 0 0 10px;
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: clamp(19px, 1.65vw, 24px);
+  line-height: 1.25;
+  color: var(--ink);
+}
+.art-teaser { margin: 0 0 14px; font-family: var(--font-serif); font-size: 17px; line-height: 1.55; color: #222; }
+.art-read {
+  margin-top: auto;
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: clamp(15px, 1.3vw, 19px);
+  color: #000;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+}
+
+@media (max-width: 760px) {
+  .art-page .sm-lead { max-width: none; }
+  .art-intro-art { max-width: 340px; width: 100%; margin: 0 auto; }
+  .art-categories { gap: 12px; }
+  .art-cat { min-height: 120px; padding: 18px 8px; }
+  .art-grid { grid-template-columns: 1fr; gap: 40px; }
+}
